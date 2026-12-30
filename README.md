@@ -19,11 +19,26 @@ pitfalls that only show up when the libraries meet.
 | Apple Intelligence | Swift, App Intents, Foundation Models | [MICharisma/apple-intelligence-multivitamin](https://github.com/MICharisma/apple-intelligence-multivitamin) |
 | Web client | React 19, Vite, TypeScript | [MICharisma/multivitamin-web](https://github.com/MICharisma/multivitamin-web) |
 
+## Example combinations
+
+[Browse combinations](https://micharisma.github.io/multivitamin-supplements/)
+or read [the map](combinations.json) and its [schema](schema/combinations.schema.json).
+Choose a catalog and a partner. Each entry lists examples in handoff
+order, the job each one does, and what must agree between them. These
+are integration patterns. Wiring them into a single product still requires
+the adapter described in the contract.
+
+Try [three prints for the gallery](https://micharisma.github.io/multivitamin-supplements/#/combinations?recipe=three-prints)
+to take a selection from Terminal through a Stimulus lightbox to a Swift comparison.
+[Crate VR-14](https://micharisma.github.io/multivitamin-supplements/#/combinations?recipe=crate-vr-14)
+connects a packing list, a local waybill, a carrier form and a receipt.
+
 ## Supplement Facts
 
 | Supplement Facts | |
 | --- | --- |
 | Serving size | 1 guide |
+| Example combinations | 34 across all 15 pairs of catalogs |
 | Libraries per guide | 2 to 7 |
 | Guides | 10 |
 | Source scenarios cited | every link checked by `scripts/check_sources.py` |
@@ -70,6 +85,7 @@ Every guide has the same sections:
 
 ```sh
 python3 scripts/check_sources.py                                # GitHub, optional GITHUB_TOKEN
-python3 scripts/check_sources.py --local ..                    # sibling main branches
+python3 scripts/check_sources.py --local ..                      # sibling main branches
+python3 scripts/check_sources.py --local .. --pages "$preview"    # check titles and paths on a staged site
 python3 scripts/index_sources.py                                  # refresh sources in supplements.json from the guides
 ```

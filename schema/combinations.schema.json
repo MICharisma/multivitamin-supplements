@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Multivitamin example combinations",
+  "type": "object",
+  "required": ["version", "combinations"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "combinations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "contract", "examples"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "title": { "$ref": "#/$defs/text" },
+          "contract": { "$ref": "#/$defs/text" },
+          "guide": { "$ref": "#/$defs/folder" },
+          "examples": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["catalog", "feature", "example", "title", "task"],
+              "additionalProperties": false,
+              "properties": {
+                "catalog": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+                "feature": { "$ref": "#/$defs/folder" },
+                "example": { "$ref": "#/$defs/folder" },
+                "title": { "$ref": "#/$defs/text" },
+                "task": { "$ref": "#/$defs/text" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "folder": { "type": "string", "pattern": "^[0-9]{2}-[a-z0-9][a-z0-9-]*$" }
+  }
+}

@@ -1,0 +1,858 @@
+{
+  "version": 1,
+  "combinations": [
+    {
+      "id": "warsaws-overnight-handover",
+      "title": "Warsaw’s overnight handover",
+      "contract": "Append one assistant list item per saved reply. Update its body as chunks arrive and mark it complete once, even if the panel reconnects.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "10-rails-integration",
+          "example": "04-kumasi-fontomfrom-stream",
+          "title": "Kumasi fontomfrom stream",
+          "task": "Find the saved reply and stream only nonempty text into its body."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "02-lifecycle-callbacks",
+          "example": "08-live-support-chat-transcript",
+          "title": "Live support chat transcript",
+          "task": "Keep unread counts and the reader’s position across a panel move."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "13-dispatching-events",
+          "example": "04-lopez-freight-bell",
+          "title": "Lopez freight bell",
+          "task": "Dispatch the completion event to a listener outside the panel."
+        }
+      ],
+      "guide": "01-stimulus-rubyllm-streaming-transcript"
+    },
+    {
+      "id": "puerto-natales-wind-brief",
+      "title": "Puerto Natales wind brief",
+      "contract": "Return a small JSON object with a wind reading, a station and an observation time. Keep the original observation beside any generated summary.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "08-async-assigns",
+          "example": "01-puerto-natales-wind-fetch",
+          "title": "Puerto Natales wind fetch",
+          "task": "Load the station data after the socket connects and render pending and failed states."
+        },
+        {
+          "catalog": "rubyllm",
+          "feature": "04-structured-output",
+          "example": "01-ubud-subak-board",
+          "title": "Ubud subak water board",
+          "task": "Adapt the structured reply to a station record and validate its fields before handing it back."
+        }
+      ],
+      "guide": "02-phoenix-asks-a-rubyllm-service"
+    },
+    {
+      "id": "look-up-the-right-winter-notice",
+      "title": "Look up the right winter notice",
+      "contract": "Pass a specific station and series to a read-only lookup. A missing series must stay missing when the agent replies.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "03-tools",
+          "example": "09-hallstatt-salt-face",
+          "title": "Hallstatt salt-mine face",
+          "task": "Extract the requested location instead of accepting the first place in the question."
+        },
+        {
+          "catalog": "phoenix",
+          "feature": "03-controllers-and-json",
+          "example": "04-ulaanbaatar-winter-notam",
+          "title": "Ulaanbaatar winter NOTAM",
+          "task": "Serve a known series as JSON and return the missing-series status separately."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "13-http-with-curl",
+          "example": "12-thessaloniki-grades-jq",
+          "title": "Thessaloniki grade roster with jq",
+          "task": "Inspect the response envelope and select the station fields before wiring up the tool."
+        }
+      ],
+      "guide": "03-rubyllm-tool-reads-phoenix-json"
+    },
+    {
+      "id": "an-aroma-flight-for-madrid",
+      "title": "An aroma flight for Madrid",
+      "contract": "Use a schema for a list of tasting notes. Decode those notes into a value type and save the accepted flight as one record.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "04-structured-output",
+          "example": "02-thimphu-thangka-drawers",
+          "title": "Thimphu thangka pigment drawers",
+          "task": "Borrow the array of objects pattern for ordered tasting suggestions."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "06-codable-and-enums",
+          "example": "08-oaxaca-aroma-flight",
+          "title": "Oaxaca aroma flight",
+          "task": "Keep the accepted aromas in the same order when reopening the flight."
+        }
+      ],
+      "guide": "04-swiftdata-client-for-a-rubyllm-api"
+    },
+    {
+      "id": "kirunas-de-icing-timer",
+      "title": "Kiruna’s de-icing timer",
+      "contract": "Keep the application timestamp on the row. Derive remaining time from that timestamp whenever the client reconnects.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "01-routing-and-plugs",
+          "example": "10-kiruna-deice-pad",
+          "title": "Kiruna de-ice pad",
+          "task": "Select the pad on the server and render its identifier."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "02-lifecycle-callbacks",
+          "example": "03-live-scoreboard-poller",
+          "title": "Live scoreboard poller",
+          "task": "Start and stop a single browser timer for the connected board."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "11-css-classes",
+          "example": "09-turn-point-foghorn",
+          "title": "Turn Point foghorn",
+          "task": "Apply all the warning classes in a token list as a group."
+        }
+      ],
+      "guide": "05-liveview-and-stimulus-side-by-side"
+    },
+    {
+      "id": "a-clock-survives-a-new-connection",
+      "title": "A clock survives a new connection",
+      "contract": "Compare two ways to keep a browser timer in sync with server state. Use one owner for a given element.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "13-client-hooks",
+          "example": "01-cebu-mactan-clock-hook",
+          "title": "Cebu Mactan clock hook",
+          "task": "Read the server timestamp when the hook mounts or updates."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "02-lifecycle-callbacks",
+          "example": "03-live-scoreboard-poller",
+          "title": "Live scoreboard poller",
+          "task": "Use connect and disconnect for the standalone version, then move the element twice."
+        }
+      ],
+      "guide": "05-liveview-and-stimulus-side-by-side"
+    },
+    {
+      "id": "queenstowns-weather-export",
+      "title": "Queenstown’s weather export",
+      "contract": "Consume the actual METAR envelope from a running local endpoint. A station code, wind string and QNH must all survive the pipe.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "03-controllers-and-json",
+          "example": "01-queenstown-metar-desk",
+          "title": "Queenstown METAR desk",
+          "task": "Serve the same observation as a board and as JSON."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "13-http-with-curl",
+          "example": "12-thessaloniki-grades-jq",
+          "title": "Thessaloniki grade roster with jq",
+          "task": "Use jq on the JSON action and fail the smoke check for an empty station."
+        }
+      ],
+      "guide": "07-terminal-drives-every-multivitamin"
+    },
+    {
+      "id": "publish-a-plug-walkthrough",
+      "title": "Publish a plug walkthrough",
+      "contract": "Check that the manifest commit matches the source and that the first lesson names the correct file and region.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "01-routing-and-plugs",
+          "example": "01-lukla-shear-gate",
+          "title": "Lukla shear gate",
+          "task": "Follow the request into the shear gate plug, then back into its controller."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "13-http-with-curl",
+          "example": "13-hobart-release-manifest",
+          "title": "Hobart release manifest",
+          "task": "Adapt the release-manifest check to verify the published catalog before sharing its URL."
+        }
+      ],
+      "guide": "08-publishing-catalogs-from-the-terminal"
+    },
+    {
+      "id": "a-worker-that-remembers-a-refusal",
+      "title": "A worker that remembers a refusal",
+      "contract": "Start a worker independently of its caller. Pass the persisted run ID to the worker and preserve the recorded denial across restarts.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "30-durable-agents-and-rails",
+          "example": "05-bergen-floyen-closure",
+          "title": "Bergen Fløyen closure",
+          "task": "Resume a job after a refusal and check that the denied tool never runs."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "18-macos-system-tools",
+          "example": "05-vilnius-backup-agent",
+          "title": "Vilnius backup agent plist lint",
+          "task": "Lint a launch agent definition and inspect the program arguments in a dry run."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "18-macos-system-tools",
+          "example": "12-lviv-print-agent",
+          "title": "Lviv print shop launch agent dry-run",
+          "task": "Identify the correct launch target before inspecting a worker."
+        }
+      ],
+      "guide": "09-durable-agent-worker-under-launchd"
+    },
+    {
+      "id": "a-load-sheet-that-works-offline",
+      "title": "A load sheet that works offline",
+      "contract": "Decode the load sheet envelope, check each stable ID and upsert the local copy in a single save. Keep the previous sheet on a failed download.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "03-controllers-and-json",
+          "example": "13-punta-arenas-austral-load",
+          "title": "Punta Arenas austral load",
+          "task": "Distinguish the load index from a particular cargo sheet."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "02-attributes",
+          "example": "01-lucanas-ear-mark",
+          "title": "Lucanas ear mark",
+          "task": "Translate the sheet number into a unique model key."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "06-codable-and-enums",
+          "example": "09-oaxaca-label-proof",
+          "title": "Oaxaca label proof",
+          "task": "Map the server’s field names to a separate Codable value."
+        }
+      ],
+      "guide": "10-swiftdata-mirrors-phoenix-json"
+    },
+    {
+      "id": "chiaras-damp-paper",
+      "title": "Chiara’s damp paper",
+      "contract": "The Fabriano pack supplies the number of sheets. Credit the shift only once for that pack and keep moisture as a separate measurement.",
+      "examples": [
+        {
+          "catalog": "swiftdata",
+          "feature": "01-model-basics",
+          "example": "05-fabriano-damp-pack",
+          "title": "Fabriano damp pack",
+          "task": "Read the pack with 80 sheets and its recorded dampness."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "01-app-intent-actions",
+          "example": "05-fabriano-damp-pack-credit",
+          "title": "Fabriano damp-pack credit",
+          "task": "Use the sheet count as the credit amount and return the resulting balance to Shortcuts."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "06-app-schemas-content-transfer",
+          "example": "06-fabriano-credit-transfer",
+          "title": "Fabriano credit transfer",
+          "task": "Pass the accepted credit to the next desk with its unit intact."
+        }
+      ]
+    },
+    {
+      "id": "elifs-impression-at-the-albertina",
+      "title": "Elif’s impression at the Albertina",
+      "contract": "Keep the work identifier, the impression number and the curator’s observation separate. A later assessment must still refer to the same print.",
+      "examples": [
+        {
+          "catalog": "swiftdata",
+          "feature": "01-model-basics",
+          "example": "12-albertina-bench-slip",
+          "title": "Albertina bench slip",
+          "task": "Refetch the bench slip and check whether Elif saved the foxing note."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "03-app-entities-and-queries",
+          "example": "09-albertina-work-entity",
+          "title": "Albertina work entity",
+          "task": "Resolve a stable work identifier across launches."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "01-app-intent-actions",
+          "example": "09-albertina-impression-assay",
+          "title": "Albertina impression assay",
+          "task": "Start the assay for that work without overwriting its condition report."
+        }
+      ]
+    },
+    {
+      "id": "one-lucanas-card-two-obligations",
+      "title": "One Lucanas card, two obligations",
+      "contract": "Join on the existing ear mark and keep a new condition distinct from an IOU. Save both settlements together or neither.",
+      "examples": [
+        {
+          "catalog": "swiftdata",
+          "feature": "02-attributes",
+          "example": "12-lucanas-second-card",
+          "title": "Lucanas second card",
+          "task": "Check what the second card for LQ-184 changes and what it preserves."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "01-app-intent-actions",
+          "example": "12-lucanas-second-card-settle",
+          "title": "Lucanas second-card settle",
+          "task": "Resolve both outstanding chits before applying the pair."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "08-model-context",
+          "example": "06-amazir-press-transaction",
+          "title": "Amazir press transaction",
+          "task": "Adapt the explicit transaction and discard unfinished writes on failure."
+        }
+      ]
+    },
+    {
+      "id": "the-christmas-counter-at-bel-m",
+      "title": "The Christmas counter at Belém",
+      "contract": "Match the pastry order to the venue. A customer may choose a tip independently of buying a seasonal pack.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "01-navigation-and-files",
+          "example": "01-lisbon-pastelaria-orders",
+          "title": "Lisbon pastelaria Christmas orders",
+          "task": "Locate the Christmas order and identify the counter that handled it."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "01-app-intent-actions",
+          "example": "01-lisbon-belem-tip-jar",
+          "title": "Lisbon Belém tip jar",
+          "task": "Select the configured tip amount for that counter."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "06-app-schemas-content-transfer",
+          "example": "02-belem-pack-schema",
+          "title": "Belém pack schema",
+          "task": "Share the seasonal offering separately from the tip receipt."
+        }
+      ]
+    },
+    {
+      "id": "a-turbine-inspection-becomes-a-repair-brief",
+      "title": "A turbine inspection becomes a repair brief",
+      "contract": "Use the plant, turbine and month as a job key. Keep the inspection evidence with the brief and require a human choice before a simulated release.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "01-navigation-and-files",
+          "example": "03-reykjavik-geothermal-inspection",
+          "title": "Reykjavík geothermal turbine inspection",
+          "task": "Select the correct vibration folder when moving between units."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "13-image-understanding",
+          "example": "03-turbine-blade-photo-bounty",
+          "title": "Turbine photo → Base bounty",
+          "task": "Draft the repair description from evidence for that turbine."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "01-app-intent-actions",
+          "example": "03-reykjavik-turbine-bounty-post",
+          "title": "Reykjavík Base bounty post",
+          "task": "Post the reviewed brief in the simulated Base ledger."
+        }
+      ]
+    },
+    {
+      "id": "a-sealed-claim-reaches-the-repair-desk",
+      "title": "A sealed claim reaches the repair desk",
+      "contract": "Send an exported certificate ID, issuer and grade to a read-only endpoint. A match can identify evidence but cannot authorize a release.",
+      "examples": [
+        {
+          "catalog": "apple-intelligence",
+          "feature": "06-app-schemas-content-transfer",
+          "example": "07-deedmark-to-hashpurse-seal",
+          "title": "Deedmark→Hashpurse multi-chain seal",
+          "task": "Export the evidence-backed seal for the simulated payout desk."
+        },
+        {
+          "catalog": "phoenix",
+          "feature": "03-controllers-and-json",
+          "example": "04-ulaanbaatar-winter-notam",
+          "title": "Ulaanbaatar winter NOTAM",
+          "task": "Adapt the series lookup to return the seal or a missing-record response."
+        }
+      ]
+    },
+    {
+      "id": "compare-two-structured-receipts",
+      "title": "Compare two structured receipts",
+      "contract": "Give each model the same fictional order and compare its typed output. Validate currency and amount outside the models. Neither suggestion creates a purchase.",
+      "examples": [
+        {
+          "catalog": "apple-intelligence",
+          "feature": "11-generable-and-guide",
+          "example": "01-receipt-generable",
+          "title": "Tip receipt @Generable",
+          "task": "Generate the constrained receipt draft on the device."
+        },
+        {
+          "catalog": "rubyllm",
+          "feature": "04-structured-output",
+          "example": "04-hanoi-pho-stock",
+          "title": "Hanoi phở stock card",
+          "task": "Apply a nested schema for the line item, totals and currency fields in the service."
+        }
+      ]
+    },
+    {
+      "id": "measure-a-prompt-revision-twice",
+      "title": "Measure a prompt revision twice",
+      "contract": "Keep the input cases and expected facts fixed while changing the prompt. Record each model’s misses separately before comparing scores.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "20-evaluations",
+          "example": "01-marrakech-argan-window",
+          "title": "Marrakech argan return window",
+          "task": "Convert a pair of policy questions into repeatable checks with known answers."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "17-evaluations-framework",
+          "example": "01-tip-copy-dataset",
+          "title": "Tip-copy dataset",
+          "task": "Adapt the same case structure to tip-copy prompts and score clarity independently of warmth."
+        }
+      ]
+    },
+    {
+      "id": "a-contact-sheet-for-an-evidence-claim",
+      "title": "A contact sheet for an evidence claim",
+      "contract": "Give each thumbnail a stable local ID. Preserve a link to the original so a reviewer can check what a small preview hides.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "17-macos-desktop-bridges",
+          "example": "03-antwerp-diamond-contact-sheets",
+          "title": "Antwerp diamond atelier contact sheets",
+          "task": "Produce consistently sized image previews in a working folder."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "12-tool-calling-system-tools",
+          "example": "07-vision-evidence-tool",
+          "title": "Vision evidence tool",
+          "task": "Run the vision tool on the selected original and retain the observation with the evidence."
+        }
+      ]
+    },
+    {
+      "id": "an-assay-for-the-web-desk",
+      "title": "An assay for the web desk",
+      "contract": "Export an accepted score as data, then validate its fields before showing it on a browser card. Keep an absent score distinct from zero.",
+      "examples": [
+        {
+          "catalog": "apple-intelligence",
+          "feature": "06-app-schemas-content-transfer",
+          "example": "09-painted-bench-to-deedmark-score",
+          "title": "Painted Bench→Deedmark score card",
+          "task": "Hand off the work ID and accepted score from Painted Bench."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "09-values",
+          "example": "07-assay-office-slips",
+          "title": "Assay office slips",
+          "task": "Map the exported fields to typed controller values for a read-only display."
+        }
+      ]
+    },
+    {
+      "id": "a-browser-tally-that-survives-a-reload",
+      "title": "A browser tally that survives a reload",
+      "contract": "Have the web desk submit a batch ID and its current quantities through an adapter. Compare them with saved values before showing a successful update.",
+      "examples": [
+        {
+          "catalog": "stimulus",
+          "feature": "09-values",
+          "example": "06-creamery-vat-card",
+          "title": "Creamery vat card",
+          "task": "Distinguish a missing field from the declared default on the vat card."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "08-model-context",
+          "example": "05-essaouira-press-autosave",
+          "title": "Essaouira press autosave",
+          "task": "Turn off autosave and compare the counts on either side of an explicit save."
+        }
+      ]
+    },
+    {
+      "id": "from-a-contact-sheet-to-an-upload-queue",
+      "title": "From a contact sheet to an upload queue",
+      "contract": "Build a small local contact sheet. Give every selected image a separate queue entry and cancel only the outstanding work when the panel leaves the page.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "17-macos-desktop-bridges",
+          "example": "03-antwerp-diamond-contact-sheets",
+          "title": "Antwerp diamond atelier contact sheets",
+          "task": "Normalize the photo dimensions before selecting images for the report."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "02-lifecycle-callbacks",
+          "example": "12-photo-upload-progress",
+          "title": "Photo upload progress",
+          "task": "Track each image’s upload lifecycle and its own progress indicator."
+        }
+      ]
+    },
+    {
+      "id": "a-customs-envelope-in-the-archive",
+      "title": "A customs envelope in the archive",
+      "contract": "Write the encoded envelope into a staging folder with the certificate number in the filename. Check the selected archive member without unpacking unrelated files.",
+      "examples": [
+        {
+          "catalog": "swiftdata",
+          "feature": "06-codable-and-enums",
+          "example": "12-paris-customs-envelope",
+          "title": "Paris customs envelope",
+          "task": "Encode the customs document using a stable external format."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "14-archives-and-compression",
+          "example": "09-ulaanbaatar-core-sample",
+          "title": "Ulaanbaatar core sample archive",
+          "task": "Read just that document from the archive for a spot check."
+        }
+      ]
+    },
+    {
+      "id": "a-crosswind-brief-on-a-tight-budget",
+      "title": "A crosswind brief on a tight budget",
+      "contract": "Keep the failure state and the usage counters alongside the answer. Timing out in the client does not prove the provider stopped work.",
+      "examples": [
+        {
+          "catalog": "phoenix",
+          "feature": "08-async-assigns",
+          "example": "12-walvis-bay-timeout",
+          "title": "Walvis Bay timeout",
+          "task": "Give the LiveView operation a deadline and show an explicit fallback."
+        },
+        {
+          "catalog": "rubyllm",
+          "feature": "12-tokens-and-cost",
+          "example": "01-pokhara-sarangkot-tokens",
+          "title": "Pokhara Sarangkot launch tokens",
+          "task": "Capture the response token counts on the server and associate them with the request ID."
+        }
+      ],
+      "guide": "02-phoenix-asks-a-rubyllm-service"
+    },
+    {
+      "id": "the-clerk-who-can-cancel-a-dispatch",
+      "title": "The clerk who can cancel a dispatch",
+      "contract": "Treat a UI veto as a request to cancel. Show a final cancelled state only after the next durable checkpoint confirms it.",
+      "examples": [
+        {
+          "catalog": "stimulus",
+          "feature": "13-dispatching-events",
+          "example": "06-orcas-departure-board",
+          "title": "Orcas departure board",
+          "task": "Check whether a listener prevented the proposed departure."
+        },
+        {
+          "catalog": "rubyllm",
+          "feature": "30-durable-agents-and-rails",
+          "example": "12-rapa-nui-quarry-stop",
+          "title": "Rapa Nui quarry stop",
+          "task": "Persist the cancellation request and have the worker acknowledge it."
+        }
+      ]
+    },
+    {
+      "id": "a-remote-label-proof-in-the-tasting-room",
+      "title": "A remote label proof in the tasting room",
+      "contract": "Let the model propose named fields. Decode into a transport type, reject invalid measurements and ask the printer to approve the stored copy.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "04-structured-output",
+          "example": "09-chengdu-panda-gate",
+          "title": "Chengdu panda enclosure",
+          "task": "Constrain the response to a known shape with a decision and supporting fields."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "06-codable-and-enums",
+          "example": "09-oaxaca-label-proof",
+          "title": "Oaxaca label proof",
+          "task": "Translate the printer’s wire keys into local names before assigning the proof."
+        }
+      ],
+      "guide": "04-swiftdata-client-for-a-rubyllm-api"
+    },
+    {
+      "id": "the-tram-depots-nightly-log",
+      "title": "The tram depot’s nightly log",
+      "contract": "Archive the end-of-shift transcript while counting warnings for the depot. Keep the generator’s exit status available with pipefail.",
+      "examples": [
+        {
+          "catalog": "rubyllm",
+          "feature": "01-chat-basics",
+          "example": "13-warsaw-tram-depot-handover",
+          "title": "Warsaw tram depot handover across several boards",
+          "task": "Collect the dispatcher’s end-of-shift answer with fleet numbers intact."
+        },
+        {
+          "catalog": "terminal",
+          "feature": "03-pipes-and-redirection",
+          "example": "06-bengaluru-app-release-build",
+          "title": "Bengaluru delivery app, keeping the release build log",
+          "task": "Use tee to save the handover and count warnings in a second pass over the same stream."
+        }
+      ]
+    },
+    {
+      "id": "the-mural-notice-arrives-in-the-browser",
+      "title": "The mural notice arrives in the browser",
+      "contract": "Submit a JSON payload locally and inspect the accepted fields. Once the adapter returns success, notify the correct listeners exactly once.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "13-http-with-curl",
+          "example": "06-guadalajara-mural-json",
+          "title": "Guadalajara mural JSON submission",
+          "task": "Send the JSON request and inspect the response before wiring up the form."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "13-dispatching-events",
+          "example": "04-lopez-freight-bell",
+          "title": "Lopez freight bell",
+          "task": "Choose the right event destination for the display and the document log."
+        }
+      ]
+    },
+    {
+      "id": "fog-and-shear",
+      "title": "When the next step opens another file",
+      "contract": "Resolve a bare region in the main file and a qualified region in its named file. Select the primary source, even on the first step. Keep setup available on the other tab.",
+      "examples": [
+        {
+          "catalog": "stimulus",
+          "feature": "09-values",
+          "example": "03-fog-signal-board",
+          "title": "Fog signal board",
+          "task": "Open the last step. Match the controller’s setter to the Boolean attribute on the Marrowstone slip."
+        },
+        {
+          "catalog": "phoenix",
+          "feature": "01-routing-and-plugs",
+          "example": "01-lukla-shear-gate",
+          "title": "Lukla shear gate",
+          "task": "Start with the approach plug and advance to the controller. Follow the final handoff to the HTML module."
+        }
+      ],
+      "guide": "06-stimulus-catalog-in-multivitamin-web"
+    },
+    {
+      "id": "three-prints",
+      "title": "Three prints for the gallery",
+      "contract": "Send only IDs present in both the register and the photo list. Keep the curator’s left-to-right order when displaying a model’s separate ranking. Reject a repeated ID even if the list still has three items.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "07-sorting-counting-and-columns",
+          "example": "08-oslo-museum-accession",
+          "title": "Oslo museum accession, reconciling photo day with the register",
+          "task": "Intersect the sorted lists. Which three works are cleared for the online catalogue?"
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "03-actions",
+          "example": "03-photo-lightbox",
+          "title": "Photo lightbox",
+          "task": "Open each print in a lightbox and return keyboard focus to the thumbnail that launched it."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "13-image-understanding",
+          "example": "10-poster-series-triptych",
+          "title": "Poster series triptych",
+          "task": "Give the three images distinct labels and check the returned set before showing the contrast ranking."
+        }
+      ]
+    },
+    {
+      "id": "wing-photo",
+      "title": "A wing photograph awaits a witness",
+      "contract": "Connect each accepted image to an inspection ID. Validate the file on the server and store the original separately from the draft. Only a witness can attest to what the photograph leaves uncertain.",
+      "examples": [
+        {
+          "catalog": "stimulus",
+          "feature": "05-action-options",
+          "example": "13-permit-photo-uploader",
+          "title": "Permit photo uploader",
+          "task": "Borrow the permit desk’s drop zone to check connectivity and screen an image before queuing it."
+        },
+        {
+          "catalog": "phoenix",
+          "feature": "14-uploads",
+          "example": "06-harbin-ice-city-upload",
+          "title": "Harbin ice-city upload",
+          "task": "Adapt the Harbin upload queue to record the accepted format for each inspection. Test the rejected text attachment."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "02-attributes",
+          "example": "11-puno-seal-and-photo",
+          "title": "Puno seal and photo",
+          "task": "Pair a small seal with a larger original image on the same record. Inspect which field can use external storage."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "13-image-understanding",
+          "example": "07-dawn-path-photo-seal",
+          "title": "Dawn path photo seal",
+          "task": "Use the dawn-path observation pattern to record a visible condition and a question for the inspector."
+        }
+      ]
+    },
+    {
+      "id": "crate-vr-14",
+      "title": "Has crate VR-14 arrived?",
+      "contract": "Carry the crate label and waybill as separate fields. Use the public label in the carrier form and keep the local model identity on the device. A redirect confirms filing. Arrival still needs a separate entry.",
+      "examples": [
+        {
+          "catalog": "terminal",
+          "feature": "07-sorting-counting-and-columns",
+          "example": "06-dhaka-garment-packing",
+          "title": "Dhaka garment packing, lining up carton labels",
+          "task": "Try a dry run with the packing line’s parallel files. Check that each row describes a single carton before printing labels."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "01-model-basics",
+          "example": "06-verona-crate-and-waybill",
+          "title": "Verona crate and waybill",
+          "task": "Register VR-14 and BR-338 independently at the road desk in Verona."
+        },
+        {
+          "catalog": "phoenix",
+          "feature": "03-controllers-and-json",
+          "example": "07-entebbe-cargo-manifest",
+          "title": "Entebbe cargo manifest",
+          "task": "Adapt the cargo form to the public label. Check that a known record redirects and an unknown one is refused."
+        },
+        {
+          "catalog": "swiftdata",
+          "feature": "01-model-basics",
+          "example": "08-tbilisi-plate-receipt",
+          "title": "Tbilisi plate receipt",
+          "task": "Mark HV-6 received in Tbilisi and compare the job’s local identifier before and after the edit."
+        }
+      ]
+    },
+    {
+      "id": "quince-overtime",
+      "title": "One more proof for the quince plate",
+      "contract": "Carry the commission reference into the press queue. A reprinted docket keeps that reference. Revisions to a draft must never add a second hour to the ledger on their own.",
+      "examples": [
+        {
+          "catalog": "swiftdata",
+          "feature": "01-model-basics",
+          "example": "01-tbilisi-quince-commission",
+          "title": "Tbilisi quince commission",
+          "task": "Open Nino’s quince commission and identify the field edited at the desk."
+        },
+        {
+          "catalog": "stimulus",
+          "feature": "08-target-callbacks",
+          "example": "10-letterpress-job-dockets",
+          "title": "Letterpress job dockets",
+          "task": "Use the letterpress callback to stamp a new docket only after it enters the tray."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "07-siri-ai-tool-intents",
+          "example": "06-iou-draft-generable-entity",
+          "title": "IOU draft generable entity",
+          "task": "Let Nino revise the overtime draft before she decides how much time to offer."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "01-app-intent-actions",
+          "example": "06-tbilisi-quince-iou",
+          "title": "Tbilisi quince IOU",
+          "task": "Resolve the counterparty and pass the approved hours to the posting action once."
+        }
+      ]
+    },
+    {
+      "id": "belem-preorder",
+      "title": "The bakery ticket and the tip jar",
+      "contract": "Keep a ticket’s quantity, gift note and slicing choice separate from paid items. A missing note, an explicit null and a false slicing flag mean different things. Ask for confirmation for each purchase.",
+      "examples": [
+        {
+          "catalog": "stimulus",
+          "feature": "06-action-parameters",
+          "example": "02-bakery-preorder-window",
+          "title": "Bakery preorder window",
+          "task": "Compare the loaf and sack presets. Inspect the parsed flag and which action actually includes a gift note."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "08-app-skills",
+          "example": "01-belem-christmas-fulfillment",
+          "title": "Belém Christmas fulfillment skill",
+          "task": "Split a compound request into thanking the bakery and opening the Christmas order pack. Check earlier ownership."
+        },
+        {
+          "catalog": "apple-intelligence",
+          "feature": "09-app-intents-testing",
+          "example": "01-tip-intent-by-name",
+          "title": "Tip intent by name",
+          "task": "Exercise the unlisted four-euro tip before a purchase can start."
+        }
+      ]
+    }
+  ]
+}

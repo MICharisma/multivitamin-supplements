@@ -95,5 +95,6 @@ curl -fsS http://127.0.0.1:4000/features/03-controllers-and-json/01-queenstown-m
 - Keep the repository path quoted. A space in the directory name is normal.
 - Record missing SDKs separately from failed assertions. A kit suite does
   not exercise Siri on a device.
-- Run the Terminal catalog itself in its own test environment. Several
-  desktop exercises deliberately replace the clipboard.
+- Run `tests/run-examples.zsh` in the Terminal checkout separately. The
+  runner provides a private clipboard by default. Running a pasteboard
+  script directly can replace your clipboard.
